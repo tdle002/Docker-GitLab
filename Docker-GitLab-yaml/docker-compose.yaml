@@ -1,0 +1,30 @@
+version: '3.7'
+
+services:
+  gitlab:
+    image: 'gitlab/gitlab-ce:latest'
+    container_name: gitlab
+    restart: always
+    hostname: 'gitlab'
+    ports:
+      - '8080:80'       # Web UI (HTTP)
+      - '8443:443'      # Web UI (HTTPS)
+      - '22:22'         # SSH for Git operations
+    volumes:
+      - 'gitlab-data:/var/opt/gitlab'
+      - 'gitlab-config:/etc/gitlab'
+      - 'gitlab-logs:/var/log/gitlab'
+    environment:
+      - GITLAB_OMNIBUS_CONFIG="external_url 'http://192.168.1.10:8080'"  # Use local IP or public IP here
+
+volumes:
+  gitlab-data:
+  gitlab-config:
+  gitlab-logs:
+
+
+
+
+
+#Because my port 22 was taken I had to use a different port for Docker to spin up GitLab
+#       - '22:22'         # SSH for Git operations -> '222:22'
